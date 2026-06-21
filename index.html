@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aarna Pandey — Google Student Ambassador</title>
+<meta name="description" content="Aarna Pandey — Finance & Data Science, UIUC. Google Student Ambassador candidate portfolio." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   Palette pulled directly from Google's actual brand colors,
+   used deliberately (not decoratively) — each color is tied to
+   a specific pillar/meaning throughout the site, not randomly
+   splashed. Neutral surfaces do the heavy lifting; color is the
+   accent, the way Google's own products use it.
+   ============================================================ */
+:root {
+  /* Google brand core */
+  --g-blue: #4285F4;
+  --g-red: #EA4335;
+  --g-yellow: #FBBC05;
+  --g-green: #34A853;
+
+  /* Deeper variants for text-on-light / accessible contrast */
+  --g-blue-deep: #1A56DB;
+  --g-red-deep: #C5221F;
+  --g-yellow-deep: #B06000;
+  --g-green-deep: #137333;
+
+  /* Neutrals — Google Material surface scale */
+  --ink: #1F1F1F;
+  --ink-soft: #5F6368;
+  --paper: #FFFFFF;
+  --surface: #F8F9FA;
+  --surface-2: #F1F3F4;
+  --border: #DADCE0;
+  --border-soft: #E8EAED;
+
+  /* Type */
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-body: 'Roboto', 'Inter', system-ui, sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
+
+  /* Motion */
+  --ease-google: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-med: 280ms;
+  --dur-slow: 480ms;
+
+  /* Radii — Material 3 leans rounded but not pill-everything */
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-full: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+#root { min-height: 100vh; }
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--g-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+img { max-width: 100%; display: block; }
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 18px; }
+}
+
+/* ============================================================
+   GOOGLE WORDMARK — used for the name treatment in the hero
+   ============================================================ */
+.gword {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.gword .c1 { color: var(--g-blue); }
+.gword .c2 { color: var(--g-red); }
+.gword .c3 { color: var(--g-yellow); }
+.gword .c4 { color: var(--g-blue); }
+.gword .c5 { color: var(--g-green); }
+.gword .c6 { color: var(--g-red); }
+.gword .c7 { color: var(--g-blue); }
+.gword .c8 { color: var(--g-green); }
+.gword .c9 { color: var(--g-yellow); }
+.gword .c10 { color: var(--g-red); }
+.gword .c11 { color: var(--g-blue); }
+.gword .c12 { color: var(--g-green); }
+
+/* ============================================================
+   NAV — styled like Chrome browser tabs
+   ============================================================ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 24px 0;
+  overflow-x: auto;
+}
+.nav-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: var(--surface-2);
+  border-radius: 12px 12px 0 0;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-google), color var(--dur-fast) var(--ease-google);
+  top: 1px;
+}
+.nav-tab:hover { background: var(--border-soft); color: var(--ink); }
+.nav-tab.active {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 -1px 0 var(--border) inset;
+}
+.nav-tab .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  flex-shrink: 0;
+}
+.nav-brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  padding: 12px 16px 12px 4px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   PAGE SHELL
+   ============================================================ */
+.page {
+  animation: fadeUp var(--dur-slow) var(--ease-google) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section {
+  padding: 88px 0;
+}
+@media (max-width: 640px) {
+  .section { padding: 56px 0; }
+}
+
+.section-head {
+  margin-bottom: 40px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -0.02em;
+  margin: 8px 0 0;
+}
+.section-sub {
+  color: var(--ink-soft);
+  font-size: 17px;
+  max-width: 640px;
+  margin: 10px 0 0;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   HOME / SEARCH HERO
+   ============================================================ */
+.search-hero {
+  padding: 72px 0 40px;
+  text-align: center;
+}
+.search-hero .name {
+  font-size: clamp(40px, 9vw, 88px);
+  line-height: 1;
+}
+.tagline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(17px, 2.2vw, 22px);
+  color: var(--ink-soft);
+  margin: 18px auto 0;
+  max-width: 700px;
+  line-height: 1.45;
+}
+
+.searchbar-wrap {
+  max-width: 600px;
+  margin: 40px auto 8px;
+}
+.searchbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  padding: 14px 22px;
+  box-shadow: 0 1px 6px rgba(32,33,36,.10);
+  transition: box-shadow var(--dur-fast) var(--ease-google);
+}
+.searchbar:hover, .searchbar:focus-within {
+  box-shadow: 0 2px 12px rgba(32,33,36,.18);
+}
+.searchbar input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 16px;
+  font-family: var(--font-body);
+  background: transparent;
+  color: var(--ink);
+}
+.searchbar input::placeholder { color: #9AA0A6; }
+
+.search-suggestions {
+  max-width: 600px;
+  margin: 4px auto 0;
+  background: var(--paper);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 4px 16px rgba(32,33,36,.10);
+}
+.suggestion-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 13px 20px;
+  font-size: 14.5px;
+  border-bottom: 1px solid var(--border-soft);
+  cursor: pointer;
+  transition: background var(--dur-fast);
+}
+.suggestion-row:last-child { border-bottom: none; }
+.suggestion-row:hover { background: var(--surface); }
+.suggestion-row .tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: var(--r-full);
+  color: white;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.pillar-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 64px;
+}
+@media (max-width: 860px) {
+  .pillar-strip { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .pillar-strip { grid-template-columns: 1fr; }
+}
+
+.pillar-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 26px 22px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--dur-med) var(--ease-google), box-shadow var(--dur-med) var(--ease-google);
+}
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--accent);
+}
+.pillar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(32,33,36,.12);
+}
+.pillar-card .pillar-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent);
+  color: white;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+.pillar-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.pillar-card p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  margin: 0;
+}
+.pillar-card .pillar-tool {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-deep);
+  background: color-mix(in srgb, var(--accent) 10%, white);
+  padding: 4px 9px;
+  border-radius: var(--r-full);
+  font-weight: 500;
+  white-space: pre-line;
+  text-align: center;
+}
+
+/* App grid (waffle menu) */
+.waffle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+@media (max-width: 720px) {
+  .waffle-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.waffle-tile {
+  background: var(--paper);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all var(--dur-med) var(--ease-google);
+}
+.waffle-tile:hover {
+  border-color: var(--border);
+  box-shadow: 0 8px 20px rgba(32,33,36,.10);
+  transform: translateY(-2px);
+}
+.waffle-tile .waffle-dot {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+}
+.waffle-tile h4 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+}
+.waffle-tile span {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   KNOWLEDGE PANEL (About page)
+   ============================================================ */
+.kp-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 32px;
+  box-shadow: 0 1px 8px rgba(32,33,36,.08);
+}
+.kp-top {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.kp-avatar {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--g-blue), var(--g-green));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 34px;
+  color: white;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.kp-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+.kp-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 26px;
+}
+.kp-role { color: var(--ink-soft); font-size: 14.5px; margin-top: 4px; }
+
+.kp-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 28px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-soft);
+}
+@media (max-width: 560px) {
+  .kp-facts { grid-template-columns: 1fr; }
+}
+.kp-fact dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  font-weight: 600;
+  margin: 0 0 3px;
+}
+.kp-fact dd {
+  font-size: 14.5px;
+  margin: 0;
+  font-weight: 500;
+}
+
+.paa {
+  margin-top: 40px;
+}
+.paa-item {
+  border-bottom: 1px solid var(--border-soft);
+}
+.paa-q {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15.5px;
+  text-align: left;
+}
+.paa-chevron {
+  transition: transform var(--dur-med) var(--ease-google);
+  color: var(--g-blue);
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+.paa-item.open .paa-chevron { transform: rotate(180deg); }
+.paa-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--dur-med) var(--ease-google);
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.paa-a-inner { padding: 0 4px 18px; }
+
+/* ============================================================
+   TIMELINE (Maps page)
+   ============================================================ */
+.route-line {
+  position: relative;
+  margin-top: 50px;
+  padding-left: 36px;
+  border-left: 3px dashed var(--border);
+}
+.route-pin {
+  position: relative;
+  margin-bottom: 44px;
+}
+.route-pin:last-child { margin-bottom: 0; }
+.route-pin .pin-marker {
+  position: absolute;
+  left: -49px;
+  top: 0;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.pin-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  padding: 20px 22px;
+}
+.pin-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+.pin-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  margin: 4px 0 8px;
+}
+.pin-desc {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin: 0;
+}
+.pin-card.next {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--g-blue) 8%, white), color-mix(in srgb, var(--g-green) 8%, white));
+  border: 1.5px dashed var(--g-blue);
+}
+
+/* ============================================================
+   WORKSPACE (Skills page)
+   ============================================================ */
+.app-switcher {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.app-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  font-weight: 500;
+  background: var(--paper);
+  transition: all var(--dur-fast) var(--ease-google);
+}
+.app-tab:hover { background: var(--surface); }
+.app-tab.active {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.app-tab .sq { width: 12px; height: 12px; border-radius: 3px; }
+
+.workspace-panel {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: 36px;
+  border: 1px solid var(--border-soft);
+}
+@media (max-width: 600px) { .workspace-panel { padding: 24px; } }
+
+.ws-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.ws-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 24px;
+  margin: 0 0 14px;
+}
+.ws-stack {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0 20px;
+}
+.ws-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  border-radius: var(--r-full);
+}
+.ws-points { margin: 0; padding-left: 20px; }
+.ws-points li {
+  font-size: 14.5px;
+  line-height: 1.65;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+/* ============================================================
+   STUDIO (Videos page)
+   ============================================================ */
+.studio-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+.studio-grid .video-card { flex: 0 1 340px; max-width: 380px; }
+
+.video-card {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  background: var(--paper);
+  transition: transform var(--dur-med) var(--ease-google), box-shadow var(--dur-med) var(--ease-google);
+}
+.video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(32,33,36,.14);
+}
+.video-frame {
+  aspect-ratio: 9/16;
+  background: linear-gradient(160deg, #1f1f1f, #3c3c3c);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  overflow: hidden;
+}
+.video-frame .hook-text {
+  position: absolute;
+  top: 18px; left: 16px; right: 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.25;
+  text-shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+.video-frame .play-btn {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink);
+  transition: transform var(--dur-fast);
+}
+.video-card:hover .play-btn { transform: scale(1.1); }
+.video-frame .cta-chip {
+  position: absolute;
+  bottom: 18px; left: 16px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  background: rgba(255,255,255,0.92);
+  color: var(--ink);
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  font-weight: 600;
+}
+.video-info { padding: 16px 18px; }
+.video-info h4 {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.video-info p {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin: 0;
+}
+.video-product-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  margin-top: 10px;
+  color: var(--g-blue-deep);
+}
+
+.studio-quote {
+  margin-top: 48px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(18px, 2.6vw, 24px);
+  color: var(--ink);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   ROADMAP (Vision page)
+   ============================================================ */
+.release-note {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 28px;
+  margin-bottom: 20px;
+  background: var(--paper);
+}
+.release-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.release-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  margin: 12px 0 8px;
+}
+.release-body {
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.65;
+  margin: 0 0 16px;
+}
+.release-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-soft);
+}
+.release-meta div { font-size: 12.5px; }
+.release-meta dt {
+  color: var(--ink-soft);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+/* ============================================================
+   CONTACT (Send Feedback)
+   ============================================================ */
+.feedback-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 40px;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+.feedback-stars {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px 0 28px;
+}
+.feedback-stars button {
+  font-size: 30px;
+  transition: transform var(--dur-fast);
+}
+.feedback-stars button:hover { transform: scale(1.2); }
+.social-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.social-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  font-weight: 600;
+  background: var(--paper);
+  transition: all var(--dur-fast) var(--ease-google);
+}
+.social-pill:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--g-blue);
+  color: white;
+  font-weight: 600;
+  font-size: 14.5px;
+  padding: 13px 26px;
+  border-radius: var(--r-full);
+  transition: background var(--dur-fast) var(--ease-google);
+}
+.btn-primary:hover { background: var(--g-blue-deep); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  padding: 28px 0;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+}
+.site-footer .dym {
+  font-family: var(--font-mono);
+}
+.site-footer .dym a {
+  color: var(--g-blue);
+  font-weight: 500;
+}
+
+/* ============================================================
+   COMMAND PALETTE
+   ============================================================ */
+.cmdk-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(32,33,36,0.5);
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 14vh;
+  animation: fadeIn var(--dur-fast) var(--ease-google);
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.cmdk-box {
+  background: var(--paper);
+  border-radius: var(--r-lg);
+  width: min(520px, 90vw);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+.cmdk-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.cmdk-input-row input {
+  border: none;
+  outline: none;
+  font-size: 16px;
+  flex: 1;
+  font-family: var(--font-body);
+}
+.cmdk-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cmdk-item:hover { background: var(--surface); }
+.cmdk-hint {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--ink);
+  color: white;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 8px 14px;
+  border-radius: var(--r-full);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 40;
+  opacity: 0.85;
+}
+.cmdk-hint kbd {
+  background: rgba(255,255,255,0.2);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* Scroll reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--dur-slow) var(--ease-google), transform var(--dur-slow) var(--ease-google);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+</style>
+<link id="gfont-Inter" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap">
+</head>
+<body>
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+    <rect width="400" height="400" fill="#f1f3f4"/>
+    <text x="200" y="232" font-family="Inter, Arial, sans-serif" font-size="150" font-weight="800" text-anchor="middle">
+      <tspan fill="#4285F4">A</tspan><tspan fill="#EA4335">P</tspan>
+    </text>
+  </svg>
+</template>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<!-- Minimal hash-router shim providing the react-router-dom v6 APIs this app uses.
+     Self-contained (no extra CDN deps) so the site works offline / when opened locally. -->
+<script>
+(function () {
+  var R = React;
+  var Ctx = R.createContext({ pathname: '/' });
+  function getPath() { var h = window.location.hash.replace(/^#/, ''); return h || '/'; }
+  function HashRouter(props) {
+    var s = R.useState(getPath());
+    var pathname = s[0], setPathname = s[1];
+    R.useEffect(function () {
+      function on() { setPathname(getPath()); }
+      window.addEventListener('hashchange', on);
+      if (!window.location.hash) window.location.hash = '#/';
+      return function () { window.removeEventListener('hashchange', on); };
+    }, []);
+    return R.createElement(Ctx.Provider, { value: { pathname: pathname } }, props.children);
+  }
+  function useLocation() { return R.useContext(Ctx); }
+  function useNavigate() { return function (to) { window.location.hash = '#' + to; }; }
+  function Routes(props) {
+    var ctx = R.useContext(Ctx);
+    var arr = R.Children.toArray(props.children);
+    var m = arr.find(function (c) { return c.props.path === ctx.pathname; });
+    if (!m) m = arr.find(function (c) { return c.props.path === '*'; }) || arr[0];
+    return m ? m.props.element : null;
+  }
+  function Route() { return null; }
+  function Link(props) {
+    var rest = {};
+    for (var k in props) { if (k !== 'to' && k !== 'children') rest[k] = props[k]; }
+    rest.href = '#' + props.to;
+    return R.createElement('a', rest, props.children);
+  }
+  window.ReactRouterDOM = {
+    HashRouter: HashRouter, Routes: Routes, Route: Route, Link: Link,
+    useLocation: useLocation, useNavigate: useNavigate
+  };
+})();
+</script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
+
+<script>
+// Compile the app below using Babel's CLASSIC JSX runtime (-> React.createElement),
+// since babel-standalone now defaults to the automatic runtime which emits bare
+// `import` statements that don't run in a plain browser script.
+window.__bootErr = null;
+window.addEventListener('error', function (e) {
+  window.__bootErr = (e.message || '') + ' @ ' + (e.filename||'') + ':' + e.lineno + ' :: ' + ((e.error&&e.error.stack)||'').split('\n').slice(0,3).join(' | ');
+});
+window.addEventListener('DOMContentLoaded', function () {
+  var src = document.getElementById('app-src').textContent;
+  var out = Babel.transform(src, { presets: [['react', { runtime: 'classic' }]] }).code;
+  var s = document.createElement('script');
+  s.textContent = out;
+  document.body.appendChild(s);
+});
+</script>
+<script type="text/plain" id="app-src">
+
+// ===== data/content.js =====
+// ============================================================
+// CONTENT DATA
+// Everything text-based lives here so Aarna can edit her own
+// copy later without touching component/layout code.
+// ============================================================
+
+const PILLARS = [
+  {
+    key: "influential",
+    label: "Influential",
+    color: "var(--g-blue)",
+    colorDeep: "var(--g-blue-deep)",
+    sub: "Can move an audience and sell an idea",
+    proof: "Elected Head Girl over 600+ students, raised $18,800+ for charity, and founded an art marketplace that got 10 artists actually selling.",
+    tool: "Looker Studio + Gemini brand tuning",
+  },
+  {
+    key: "informative",
+    label: "Informative",
+    color: "var(--g-red)",
+    colorDeep: "var(--g-red-deep)",
+    sub: "Knows the subject inside and out",
+    proof: "Published art-market researcher presenting at Sigma Xi, built a K-Means stock clustering model, completed Citi's Markets simulation.",
+    tool: "NotebookLM",
+  },
+  {
+    key: "involved",
+    label: "Involved",
+    color: "var(--g-yellow)",
+    colorDeep: "var(--g-yellow-deep)",
+    sub: "Has reach across many different communities",
+    proof: "Two years on Student Council, co-founded a newspaper covering 18+ countries, 30+ hours mentoring and teaching.",
+    tool: "Workspace for Education",
+  },
+  {
+    key: "insightful",
+    label: "Insightful",
+    color: "var(--g-green)",
+    colorDeep: "var(--g-green-deep)",
+    sub: "Teaches peers and creates original perspective",
+    proof: "Took a mentee from a D to an A* in one year, held a nationally-covered AI x art exhibition, turned raw user logs into product insight.",
+    tool: "NotebookLM + Sheets + Gemini\nNano Banana",
+  },
+];
+
+const SEARCH_SUGGESTIONS = [
+  { tag: "influential", color: "var(--g-blue)", text: "Aarna Pandey was elected Head Girl over 600+ students and raised $18,800+ for charity" },
+  { tag: "informative", color: "var(--g-red)", text: "Aarna Pandey published art-market research and presented at Sigma Xi's Innosphere conference" },
+  { tag: "involved", color: "var(--g-yellow)", text: "Aarna Pandey co-founded an international newspaper covering 18+ countries" },
+  { tag: "insightful", color: "var(--g-green)", text: "Aarna Pandey mentored a student from a D to an A* and ran a nationally-covered AI art exhibition" },
+  { tag: "data", color: "var(--g-blue)", text: "Aarna Pandey built a K-Means clustering model on the S&P 500 in Google Colab" },
+  { tag: "google", color: "var(--g-green)", text: "Aarna Pandey uses NotebookLM, Gemini in Sheets, and Gemini Deep Research in her daily workflow" },
+];
+
+const APPS = [
+  { key: "leadership", name: "Leadership", desc: "Head Girl, Student Council", color: "var(--g-blue)" },
+  { key: "data", name: "Data + Finance", desc: "Python, Colab, NotebookLM", color: "var(--g-red)" },
+  { key: "writing", name: "Research + Writing", desc: "Published author, Sigma Xi", color: "var(--g-yellow)" },
+  { key: "community", name: "Community Building", desc: "Newspaper, mentoring, charity", color: "var(--g-green)" },
+];
+
+const ABOUT_FACTS = [
+  { label: "Studying", value: "Finance + Data Science, Gies College of Business — declaring in Fall 2026" },
+  { label: "Minor", value: "Mathematics — declaring Spring 2027" },
+  { label: "Year", value: "Rising Sophomore" },
+  { label: "School", value: "University of Illinois Urbana-Champaign" },
+  { label: "GPA", value: "3.95" },
+  { label: "Languages", value: "English, Hindi, Bengali, Russian, Spanish" },
+  { label: "Favorite color", value: "Blue" },
+  { label: "Outside class", value: "Hosts art exhibitions" },
+  { label: "Traveled to", value: "13+ countries" },
+];
+
+const PAA = [
+  {
+    q: "Why does Aarna want to be a Google Student Ambassador?",
+    a: "Because I'm already living inside Google's ecosystem — Colab for my data projects, NotebookLM for studying, Gemini in Sheets for cleaning data — and want to bring that fluency to students at UIUC who think AI and Google's tools are 'just for CS majors.' My Finance + Data Science background means I can translate technical tools into language business, finance, and humanities students actually understand.",
+  },
+  {
+    q: "What makes Aarna a good fit, even without college leadership experience yet?",
+    a: "I have run leadership at scale before — elected by 600+ students, managing 27+ volunteers, fundraising $18,800+ — and I've spent my first year at UIUC building the technical and analytical foundation (Disruption Lab, independent Python research, Citi simulation) to back it up. The Campus Roadmap page lays out exactly what I'd build next.",
+  },
+  {
+    q: "What's Aarna's favorite Google product right now?",
+    a: "NotebookLM — I use it to turn dense lecture slides and research notes into structured study guides, and think it's wildly underused by non-CS students who'd benefit most from it.",
+  },
+  {
+    q: "Is Aarna new to content creation?",
+    a: "Yes — and that's the point of the Sample Content page. Instead of pretending otherwise, I filmed three UGC-style ads selling Google's own products, to prove I can pick up the format fast rather than just claim I can.",
+  },
+];
+
+const TIMELINE = [
+  {
+    year: "2022–2024",
+    title: "Elected Member, Student Council",
+    color: "var(--g-yellow)",
+    desc: "Introduced a healthier snack-booth initiative and joined whole-school student council summits — first taste of representing peers formally.",
+  },
+  {
+    year: "2023–2024",
+    title: "Deputy Head of Charity",
+    color: "var(--g-blue)",
+    desc: "Organized 20+ events, fundraised $18,800+ for domestic abuse survivors, and managed 27+ volunteers across department heads.",
+  },
+  {
+    year: "2024–2025",
+    title: "Head Girl, International School of Moscow",
+    color: "var(--g-red)",
+    desc: "Elected out of a competitive pool to lead over 800+ students. Opened every school assembly, hosted Speech Day for 1,000+, and was the primary student liaison to faculty and administration.",
+  },
+  {
+    year: "Oct 2024",
+    title: "Published Researcher",
+    color: "var(--g-green)",
+    desc: "Interviewed 15+ experts for original research on the Russian art market; published in the International Journal of Social Science Research and Review and presented at Sigma Xi's Innosphere conference.",
+  },
+  {
+    year: "Fall 2025 – Now",
+    title: "Arrive at UIUC",
+    color: "var(--g-blue)",
+    desc: "Start Finance + Data Science at Gies College of Business. Built an independent Python pipeline analyzing S&P 500 sector momentum and joins Disruption Lab as an analyst.  A member of GLOBE which gives me access to a massive international student pool, and a Gies Ambassador which allows me to reach out to Gies students.",
+  },
+  {
+    year: "Next stop",
+    title: "Google Student Ambassador",
+    color: "var(--g-green)",
+    desc: "Bringing leadership experience proven at scale, technical fluency in Google's own tools, and a concrete plan to build AI literacy across non-CS students at UIUC.",
+    next: true,
+  },
+];
+
+const WORKSPACE_APPS = [
+  {
+    key: "sheets",
+    name: "Sheets",
+    color: "var(--g-green)",
+    title: "S&P 500 Sector Momentum Model",
+    meta: "Independent Project · Oct–Nov 2025",
+    stack: ["Python", "pandas", "yfinance", "Gemini in Sheets"],
+    points: [
+      "Built a Python pipeline analyzing S&P 500 companies by sector momentum using rolling z-scores, identifying 3 sectors with statistically significant mean-reversion signals.",
+      "Integrated K-Means clustering to group stocks into 4 behavioral clusters — the top cluster yielded 12% simulated outperformance vs. benchmark.",
+      "Used Gemini in Sheets to pressure-test the clustering logic against raw data before finalizing the model.",
+    ],
+  },
+  {
+    key: "colab",
+    name: "Colab",
+    color: "var(--g-blue)",
+    title: "Disruption Lab — User Friction Analysis",
+    meta: "Analyst · Jan 2026 – Present",
+    stack: ["Colab Enterprise", "NotebookLM", "Python"],
+    points: [
+      "Analyzed 200+ user interaction logs in an AI chatbot to surface friction patterns.",
+      "Findings informed 3 product changes adopted directly by the development team.",
+      "Ran exploratory clustering in Colab Enterprise, then used NotebookLM to synthesize the patterns into a shareable brief for the team.",
+    ],
+  },
+  {
+    key: "docs",
+    name: "Docs",
+    color: "var(--g-blue)",
+    title: "Art Market in Russia — Published Research",
+    meta: "Independent Author · Published Oct 2024",
+    stack: ["NotebookLM", "Google Docs", "Translate"],
+    points: [
+      "Conducted 15+ interviews with experienced individuals in the Russian art field.",
+      "Published in the International Journal of Social Science Research and Review.",
+      "Presented findings at Sigma Xi's Innosphere Research Conference.",
+      "Used Google Docs to organize interview transcripts into a structured source library before drafting.",
+    ],
+  },
+  {
+    key: "slides",
+    name: "Slides",
+    color: "var(--g-yellow)",
+    title: "Citi Markets — Sales & Trading Simulation",
+    meta: "Forage Job Simulation · July 2026",
+    stack: ["NotebookLM", "Sheets", "Bloomberg Terminal"],
+    points: [
+      "Analyzed FOMC indicators to construct a rate-hike thesis.",
+      "Recommended a simulated rates desk position based on an identified 25-bp mispricing in short-duration Treasuries.",
+      "Used Slides to turn dense FOMC findings into a digestible meeting overview.",
+    ],
+  },
+];
+
+const VIDEOS = [
+  {
+    key: "sheets",
+    hook: "I built a stock tracker without knowing how to code",
+    product: "Gemini and Sheets",
+    color: "var(--g-green)",
+    cta: "No code needed →",
+    desc: "Classic \"sound like a friend passing on a cheat code in the library before an exam\" UGC structure. Recording of a live stock tracker built entirely inside Sheets. Showcasing features like GOOGLEFINANCE in a digestible format, easy for college students to consume and therefore implement.",
+    embed: "https://www.youtube-nocookie.com/embed/JbCBA20kwlQ",
+  },
+  {
+    key: "notebooklm",
+    hook: "99% of Students don’t know this study hack | Gemini Nano Banana ",
+    product: "Gemini",
+    color: "var(--g-red)",
+    cta: "Save your semester →",
+    desc: "Doesn't open like an ad — it starts as a genuine 'here's what got me through freshman year' confession, so the viewer is hooked before they realize a product is involved. Gemini lands as the quiet hero of the list, sold through real use rather than a pitch: by the end you want to try it without ever feeling marketed to.",
+    embed: "https://www.youtube-nocookie.com/embed/cVJzNC1MY5w",
+  },
+];
+
+const ROADMAP = [
+  {
+    tag: "Planned",
+    color: "var(--g-blue)",
+    title: "AI for Finance Workshop Series",
+    body: "A recurring workshop at Gies College of Business showing finance and econ students how to use Gemini, Colab, and other tools for real coursework and case competitions — no CS background required.",
+    partner: "Gies College of Business  & Margolis Market Information Lab",
+    metric: "Target: 50+ attendees per session",
+  },
+  {
+    tag: "Planned",
+    color: "var(--g-green)",
+    title: "NotebookLM Study Group",
+    body: "A semester-long peer group teaching students to turn lecture content into structured, personalized study guides — built on the same workflow I already use for my own coursework.",
+    partner: "UIUC Disruption Lab",
+    metric: "Target: 4 sessions, 100+ reach",
+  },
+  {
+    tag: "In progress",
+    color: "var(--g-yellow)",
+    title: "Cross-Campus 'Global Voice' Revival",
+    body: "Bringing the cross-country newspaper model I co-founded in high school to UIUC's international student population, using Workspace for Education tools to coordinate contributors across time zones.",
+    partner: "International Student Organizations",
+    metric: "Target: 10+ contributor campuses",
+  },
+];
+
+window.PILLARS = PILLARS;
+window.SEARCH_SUGGESTIONS = SEARCH_SUGGESTIONS;
+window.APPS = APPS;
+window.ABOUT_FACTS = ABOUT_FACTS;
+window.PAA = PAA;
+window.TIMELINE = TIMELINE;
+window.WORKSPACE_APPS = WORKSPACE_APPS;
+window.VIDEOS = VIDEOS;
+window.ROADMAP = ROADMAP;
+
+
+// ===== components/Nav.js =====
+function Nav() {
+  const location = ReactRouterDOM.useLocation();
+  const tabs = [
+    { path: "/", label: "Home", color: "var(--g-blue)" },
+    { path: "/about", label: "About", color: "var(--g-red)" },
+    { path: "/timeline", label: "Timeline", color: "var(--g-yellow)" },
+    { path: "/workspace", label: "Workspace", color: "var(--g-green)" },
+    { path: "/studio", label: "Sample Content", color: "var(--g-blue)" },
+    { path: "/roadmap", label: "Roadmap", color: "var(--g-red)" },
+    { path: "/contact", label: "Feedback", color: "var(--g-yellow)" },
+  ];
+
+  return (
+    <nav className="nav">
+      <div className="nav-inner">
+        <span className="nav-brand gword">
+          <span className="c1">A</span><span className="c2">P</span>
+        </span>
+        {tabs.map((t) => (
+          <ReactRouterDOM.Link
+            key={t.path}
+            to={t.path}
+            className={"nav-tab" + (location.pathname === t.path ? " active" : "")}
+          >
+            <span className="dot" style={{ background: t.color }}></span>
+            {t.label}
+          </ReactRouterDOM.Link>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+window.Nav = Nav;
+
+
+// ===== components/CommandPalette.js =====
+function CommandPalette() {
+  const [open, setOpen] = React.useState(false);
+  const [query, setQuery] = React.useState("");
+  const navigate = ReactRouterDOM.useNavigate();
+  const inputRef = React.useRef(null);
+
+  const routes = [
+    { label: "Home — Search", path: "/", color: "var(--g-blue)" },
+    { label: "About — Knowledge Panel", path: "/about", color: "var(--g-red)" },
+    { label: "Timeline — Leadership Journey", path: "/timeline", color: "var(--g-yellow)" },
+    { label: "Workspace — Skills & Projects", path: "/workspace", color: "var(--g-green)" },
+    { label: "Sample Content — Videos", path: "/studio", color: "var(--g-blue)" },
+    { label: "Roadmap — Vision for UIUC", path: "/roadmap", color: "var(--g-red)" },
+    { label: "Send Feedback — Contact", path: "/contact", color: "var(--g-yellow)" },
+  ];
+
+  React.useEffect(() => {
+    function handleKey(e) {
+      if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+        e.preventDefault();
+        setOpen(true);
+      }
+      if (e.key === "Escape") setOpen(false);
+    }
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, []);
+
+  React.useEffect(() => {
+    if (open && inputRef.current) inputRef.current.focus();
+  }, [open]);
+
+  const filtered = routes.filter((r) =>
+    r.label.toLowerCase().includes(query.toLowerCase())
+  );
+
+  function go(path) {
+    navigate(path);
+    setOpen(false);
+    setQuery("");
+  }
+
+  return (
+    <React.Fragment>
+      <div className="cmdk-hint" onClick={() => setOpen(true)} style={{ cursor: "pointer" }}>
+        Press <kbd>/</kbd> to jump anywhere
+      </div>
+      {open && (
+        <div className="cmdk-overlay" onClick={() => setOpen(false)}>
+          <div className="cmdk-box" onClick={(e) => e.stopPropagation()}>
+            <div className="cmdk-input-row">
+              <span style={{ color: "var(--ink-soft)" }}>🔍</span>
+              <input
+                ref={inputRef}
+                placeholder="Jump to a page..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </div>
+            {filtered.map((r) => (
+              <div className="cmdk-item" key={r.path} onClick={() => go(r.path)}>
+                <span style={{ width: 8, height: 8, borderRadius: "50%", background: r.color, flexShrink: 0 }}></span>
+                {r.label}
+              </div>
+            ))}
+            {filtered.length === 0 && (
+              <div className="cmdk-item" style={{ color: "var(--ink-soft)" }}>
+                No matches — try "home" or "sample content"
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </React.Fragment>
+  );
+}
+
+window.CommandPalette = CommandPalette;
+
+
+// ===== components/PillarCard.js =====
+function PillarCard({ pillar }) {
+  return (
+    <div
+      className="pillar-card"
+      style={{ "--accent": pillar.color, "--accent-deep": pillar.colorDeep }}
+    >
+      <div className="pillar-icon">{pillar.label[0]}</div>
+      <h3>{pillar.label}</h3>
+      <p style={{ fontWeight: 600, color: "var(--ink)", marginBottom: 6 }}>{pillar.sub}</p>
+      <p>{pillar.proof}</p>
+      <span className="pillar-tool" style={{ color: pillar.colorDeep }}>{pillar.tool}</span>
+    </div>
+  );
+}
+
+window.PillarCard = PillarCard;
+
+
+// ===== pages/Home.js =====
+function Home() {
+  const [query, setQuery] = React.useState("");
+  const navigate = ReactRouterDOM.useNavigate();
+
+  const filtered = query.trim()
+    ? window.SEARCH_SUGGESTIONS.filter((s) =>
+        s.text.toLowerCase().includes(query.toLowerCase()) ||
+        s.tag.toLowerCase().includes(query.toLowerCase())
+      )
+    : window.SEARCH_SUGGESTIONS.slice(0, 4);
+
+  return (
+    <div className="page">
+      <section className="search-hero container">
+        <h1 className="gword name">
+          <span className="c1">A</span><span className="c2">a</span><span className="c3">r</span>
+          <span className="c4">n</span><span className="c5">a</span>{" "}
+          <span className="c6">P</span><span className="c7">a</span><span className="c8">n</span>
+          <span className="c9">d</span><span className="c10">e</span><span className="c11">y</span>
+        </h1>
+        <p className="tagline">
+          Finance + Data Science at UIUC, with a habit of living inside Google's own tools —
+          Colab, NotebookLM, Gemini, and Gemini's Deep Research. I want to bring that fluency to every
+          student at UIUC who thinks AI isn't "for them" yet.
+        </p>
+
+        <div className="searchbar-wrap">
+          <div className="searchbar">
+            <span style={{ color: "var(--g-blue)" }}>🔍</span>
+            <input
+              placeholder="Search what makes Aarna a Google Ambassador..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div className="search-suggestions">
+          {filtered.map((s, i) => (
+            <div className="suggestion-row" key={i} onClick={() => navigate("/about")}>
+              <span className="tag" style={{ background: s.color }}>{s.tag}</span>
+              <span>{s.text}</span>
+            </div>
+          ))}
+          {filtered.length === 0 && (
+            <div className="suggestion-row" style={{ color: "var(--ink-soft)" }}>
+              No results — but every search leads back to the same answer: yes, she'd be a great Ambassador.
+            </div>
+          )}
+        </div>
+
+        <div className="pillar-strip">
+          {window.PILLARS.map((p) => (
+            <PillarCard pillar={p} key={p.key} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section container">
+        <div className="section-head">
+          <div className="eyebrow">
+            <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--g-blue)", display: "inline-block" }}></span>
+            Explore
+          </div>
+          <h2 className="section-title">Everything, organized like an app grid</h2>
+          <p className="section-sub">The way Google organizes its own products — pick where you want to start.</p>
+        </div>
+        <div className="waffle-grid">
+          {window.APPS.map((a) => (
+            <ReactRouterDOM.Link
+              to={
+                a.key === "leadership" ? "/timeline" :
+                a.key === "data" ? "/workspace" :
+                a.key === "writing" ? "/workspace" : "/roadmap"
+              }
+              className="waffle-tile"
+              key={a.key}
+            >
+              <div className="waffle-dot" style={{ background: a.color }}></div>
+              <h4>{a.name}</h4>
+              <span>{a.desc}</span>
+            </ReactRouterDOM.Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+window.Home = Home;
+
+
+// ===== pages/About.js =====
+function About() {
+  const [openIdx, setOpenIdx] = React.useState(0);
+
+  return (
+    <div className="page container">
+      <section className="section" style={{ paddingBottom: 0 }}>
+        <div className="eyebrow">
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--g-red)", display: "inline-block" }}></span>
+          Knowledge Panel
+        </div>
+        <h2 className="section-title">About Aarna</h2>
+        <p className="section-sub">The card that would show up if you searched her name.</p>
+
+        <div className="kp-card" style={{ marginTop: 32 }}>
+          <div className="kp-top">
+            <div className="kp-avatar"><img src="aarna.jpg" alt="Aarna Pandey" /></div>
+            <div>
+              <div className="kp-name">Aarna Pandey</div>
+              <div className="kp-role">Finance & Data Science · University of Illinois Urbana-Champaign</div>
+            </div>
+          </div>
+
+          <dl className="kp-facts">
+            {window.ABOUT_FACTS.map((f, i) => (
+              <div className="kp-fact" key={i}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div className="eyebrow">
+            <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--g-yellow)", display: "inline-block" }}></span>
+            People also ask
+          </div>
+        </div>
+        <div className="paa">
+          {window.PAA.map((item, i) => (
+            <div className={"paa-item" + (openIdx === i ? " open" : "")} key={i}>
+              <button className="paa-q" onClick={() => setOpenIdx(openIdx === i ? -1 : i)}>
+                {item.q}
+                <span className="paa-chevron">▾</span>
+              </button>
+              <div className="paa-a" style={{ maxHeight: openIdx === i ? "300px" : "0" }}>
+                <div className="paa-a-inner">{item.a}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+window.About = About;
+
+
+// ===== pages/Timeline.js =====
+function Timeline() {
+  return (
+    <div className="page container">
+      <section className="section">
+        <div className="eyebrow">
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--g-yellow)", display: "inline-block" }}></span>
+          Route overview
+        </div>
+        <h2 className="section-title">The leadership route so far</h2>
+        <p className="section-sub">
+          High school is where this started at scale — college leadership is the next stop, not a gap.
+        </p>
+
+        <div className="route-line">
+          {window.TIMELINE.map((stop, i) => (
+            <div className="route-pin reveal" key={i}>
+              <div className="pin-marker" style={{ background: stop.color }}>
+                {stop.next ? "★" : i + 1}
+              </div>
+              <div className={"pin-card" + (stop.next ? " next" : "")}>
+                <div className="pin-eyebrow">{stop.year}</div>
+                <div className="pin-title">{stop.title}</div>
+                <p className="pin-desc">{stop.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+window.Timeline = Timeline;
+
+
+// ===== pages/Workspace.js =====
+function Workspace() {
+  const [active, setActive] = React.useState(window.WORKSPACE_APPS[0].key);
+  const current = window.WORKSPACE_APPS.find((a) => a.key === active);
+
+  return (
+    <div className="page container">
+      <section className="section">
+        <div className="eyebrow">
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--g-green)", display: "inline-block" }}></span>
+          Workspace
+        </div>
+        <h2 className="section-title">Projects, by the app they'd live in</h2>
+        <p className="section-sub">Real work, organized the way Google organizes its own suite.</p>
+
+        <div className="app-switcher">
+          {window.WORKSPACE_APPS.map((a) => (
+            <button
+              key={a.key}
+              className={"app-tab" + (active === a.key ? " active" : "")}
+              onClick={() => setActive(a.key)}
+            >
+              <span className="sq" style={{ background: a.color }}></span>
+              {a.name}
+            </button>
+          ))}
+        </div>
+
+        <div className="workspace-panel">
+          <div className="ws-meta">{current.meta}</div>
+          <h3 className="ws-title">{current.title}</h3>
+          <div className="ws-stack">
+            {current.stack.map((s, i) => (
+              <span className="ws-chip" key={i}>{s}</span>
+            ))}
+          </div>
+          <ul className="ws-points">
+            {current.points.map((p, i) => (
+              <li key={i}>{p}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+window.Workspace = Workspace;
+
+
+// ===== pages/Studio.js =====
+function Studio() {
+  return (
+    <div className="page container">
+      <section className="section">
+        <div className="eyebrow">
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--g-blue)", display: "inline-block" }}></span>
+          Sample Content
+        </div>
+        <h2 className="section-title">Two ads, two Google products</h2>
+        <p className="section-sub">
+          <span style={{ color: "#27282a" }}>Not a content creator yet — so here's proof the instinct is already there.</span>{" "}
+          Each video is built like a real UGC ad: a hook in the first 3 seconds, the product
+          mid-roll, a soft CTA at the end.
+        </p>
+
+        <div className="studio-grid">
+          {window.VIDEOS.map((v) => (
+            <div className="video-card" key={v.key}>
+              <div className="video-frame">
+                {v.embed ? (
+                  <iframe
+                    src={v.embed}
+                    title={v.hook}
+                    frameBorder="0"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
+                  ></iframe>
+                ) : v.src ? (
+                  <video
+                    src={v.src}
+                    poster={v.poster}
+                    controls
+                    playsInline
+                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", background: "#000" }}
+                  ></video>
+                ) : (
+                  <React.Fragment>
+                    <span className="hook-text">{v.hook}</span>
+                    <div className="play-btn">▶</div>
+                    <span className="cta-chip">{v.cta}</span>
+                  </React.Fragment>
+                )}
+              </div>
+              <div className="video-info">
+                <h4>{v.hook}</h4>
+                <p>{v.desc}</p>
+                <span className="video-product-tag" style={{ color: v.color }}>
+                  ● Featuring {v.product}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p className="studio-quote">
+          I'm not a content creator yet, but here's proof I can become one fast.
+        </p>
+      </section>
+    </div>
+  );
+}
+
+window.Studio = Studio;
+
+
+// ===== pages/Roadmap.js =====
+function Roadmap() {
+  return (
+    <div className="page container">
+      <section className="section">
+        <div className="eyebrow">
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--g-red)", display: "inline-block" }}></span>
+          Release notes
+        </div>
+        <h2 className="section-title">What I'd actually build at UIUC</h2>
+        <p className="section-sub">Not just "I want the title" — here's what ships if I get it.</p>
+
+        {window.ROADMAP.map((r, i) => (
+          <div className="release-note reveal" key={i}>
+            <span className="release-tag" style={{ background: r.color }}>{r.tag}</span>
+            <h3 className="release-title">{r.title}</h3>
+            <p className="release-body">{r.body}</p>
+            <div className="release-meta">
+              <div>
+                <dt>Partner</dt>
+                {r.partner}
+              </div>
+              <div>
+                <dt>Goal</dt>
+                {r.metric}
+              </div>
+            </div>
+          </div>
+        ))}
+      </section>
+    </div>
+  );
+}
+
+window.Roadmap = Roadmap;
+
+
+// ===== pages/Contact.js =====
+function Contact() {
+  const [rating, setRating] = React.useState(0);
+  const [sent, setSent] = React.useState(false);
+
+  return (
+    <div className="page container">
+      <section className="section">
+        <div className="eyebrow">
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--g-yellow)", display: "inline-block" }}></span>
+          Send feedback
+        </div>
+        <h2 className="section-title">Let's talk</h2>
+        <p className="section-sub">
+          How would you rate this portfolio's case for Aarna as a Google Student Ambassador?
+        </p>
+
+        <div className="feedback-box">
+          <div className="feedback-stars">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <button
+                key={n}
+                onClick={() => { setRating(n); setSent(true); }}
+                style={{ color: n <= rating ? "var(--g-yellow)" : "var(--border)" }}
+              >
+                ★
+              </button>
+            ))}
+          </div>
+
+          {sent ? (
+            <p style={{ color: "var(--g-green-deep)", fontWeight: 600 }}>
+              Feedback received. The real next step: reach out below.
+            </p>
+          ) : (
+            <p style={{ color: "var(--ink-soft)", fontSize: 14 }}>Tap a star to continue.</p>
+          )}
+
+          <a className="btn-primary" href="mailto:aarnapan11@gmail.com" style={{ marginTop: 18 }}>
+            ✉ Email Aarna
+          </a>
+
+          <div className="social-row">
+            <a className="social-pill" href="https://www.linkedin.com/in/aarna-pandey" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a className="social-pill" href="tel:+12176076373">
+              +1 (217) 607-6373
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+window.Contact = Contact;
+
+
+// ===== App.js =====
+function ScrollReveal() {
+  const location = ReactRouterDOM.useLocation();
+  React.useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("in");
+        });
+      },
+      { threshold: 0.15 }
+    );
+    // Wait a tick so the new route's DOM has mounted before observing
+    const id = setTimeout(() => {
+      document.querySelectorAll(".reveal:not(.in)").forEach((el) => observer.observe(el));
+    }, 50);
+    return () => {
+      clearTimeout(id);
+      observer.disconnect();
+    };
+  }, [location.pathname]);
+  return null;
+}
+
+function ScrollToTop() {
+  const location = ReactRouterDOM.useLocation();
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+  return null;
+}
+
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="dym">
+        Did you mean: <a href="mailto:aarnapan11@gmail.com">hire Aarna as your next Google Student Ambassador</a>?
+      </div>
+      <div style={{ marginTop: 8 }}>Built with Aarna's own UGC instincts — and a lot of Material Design.</div>
+    </footer>
+  );
+}
+
+function App() {
+  return (
+    <ReactRouterDOM.HashRouter>
+      <ScrollToTop />
+      <Nav />
+      <CommandPalette />
+      <ReactRouterDOM.Routes>
+        <ReactRouterDOM.Route path="/" element={<Home />} />
+        <ReactRouterDOM.Route path="/about" element={<About />} />
+        <ReactRouterDOM.Route path="/timeline" element={<Timeline />} />
+        <ReactRouterDOM.Route path="/workspace" element={<Workspace />} />
+        <ReactRouterDOM.Route path="/studio" element={<Studio />} />
+        <ReactRouterDOM.Route path="/roadmap" element={<Roadmap />} />
+        <ReactRouterDOM.Route path="/contact" element={<Contact />} />
+      </ReactRouterDOM.Routes>
+      <Footer />
+      <ScrollReveal />
+    </ReactRouterDOM.HashRouter>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
+
+
+</script>
+</body>
+</html>
+
+<style id="__om-edit-overrides">
+#root .search-hero >:is(h1,h2,h3,h4,h5,h6) { font-family: Inter !important }
+</style>
